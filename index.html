@@ -1,0 +1,960 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Cold Call Mastery — Digital Infusive</title>
+<style>
+  :root {
+    --bg: #0a0e1a;
+    --card: #111827;
+    --card2: #1a2235;
+    --border: #1e2d45;
+    --accent: #3b82f6;
+    --accent2: #6366f1;
+    --green: #10b981;
+    --red: #ef4444;
+    --yellow: #f59e0b;
+    --text: #e2e8f0;
+    --muted: #64748b;
+    --heading: #f8fafc;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: var(--bg); color: var(--text); font-family: 'Segoe UI', system-ui, sans-serif; min-height: 100vh; }
+
+  /* NAV */
+  nav { background: var(--card); border-bottom: 1px solid var(--border); padding: 0 24px; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; position: sticky; top: 0; z-index: 100; }
+  .nav-brand { font-size: 15px; font-weight: 700; color: var(--accent); padding: 14px 0; margin-right: 16px; white-space: nowrap; }
+  .nav-btn { background: none; border: none; color: var(--muted); cursor: pointer; padding: 14px 12px; font-size: 13px; font-weight: 500; border-bottom: 2px solid transparent; transition: all .2s; white-space: nowrap; }
+  .nav-btn:hover { color: var(--text); }
+  .nav-btn.active { color: var(--accent); border-bottom-color: var(--accent); }
+
+  /* PAGES */
+  .page { display: none; padding: 28px 24px; max-width: 900px; margin: 0 auto; }
+  .page.active { display: block; }
+
+  /* COMMON */
+  h1 { font-size: 26px; font-weight: 800; color: var(--heading); margin-bottom: 6px; }
+  h2 { font-size: 18px; font-weight: 700; color: var(--heading); margin-bottom: 12px; }
+  h3 { font-size: 15px; font-weight: 700; color: var(--accent); margin-bottom: 8px; }
+  p { font-size: 14px; line-height: 1.7; color: var(--text); margin-bottom: 10px; }
+  .subtitle { color: var(--muted); font-size: 14px; margin-bottom: 24px; }
+
+  .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 20px; margin-bottom: 16px; }
+  .card2 { background: var(--card2); border: 1px solid var(--border); border-radius: 10px; padding: 16px; margin-bottom: 12px; }
+
+  .badge { display: inline-block; font-size: 11px; font-weight: 700; padding: 3px 10px; border-radius: 20px; margin-bottom: 10px; }
+  .badge-blue { background: rgba(59,130,246,.15); color: #60a5fa; border: 1px solid rgba(59,130,246,.3); }
+  .badge-green { background: rgba(16,185,129,.12); color: #34d399; border: 1px solid rgba(16,185,129,.3); }
+  .badge-yellow { background: rgba(245,158,11,.12); color: #fbbf24; border: 1px solid rgba(245,158,11,.3); }
+  .badge-red { background: rgba(239,68,68,.12); color: #f87171; border: 1px solid rgba(239,68,68,.3); }
+  .badge-purple { background: rgba(99,102,241,.12); color: #a5b4fc; border: 1px solid rgba(99,102,241,.3); }
+
+  .step-num { width: 28px; height: 28px; border-radius: 50%; background: var(--accent); color: #fff; font-size: 13px; font-weight: 800; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+  .step-row { display: flex; gap: 14px; align-items: flex-start; margin-bottom: 16px; }
+  .step-content { flex: 1; }
+
+  .script-box { background: #0d1526; border: 1px solid var(--border); border-left: 3px solid var(--accent); border-radius: 8px; padding: 16px; font-size: 13.5px; line-height: 1.8; white-space: pre-wrap; font-family: 'Segoe UI', sans-serif; position: relative; margin-bottom: 12px; }
+  .script-label { font-size: 11px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: .8px; margin-bottom: 8px; }
+  .you { color: #60a5fa; }
+  .prospect { color: #f87171; }
+  .note { color: var(--yellow); font-style: italic; }
+  .action-tag { color: var(--green); font-weight: 700; }
+
+  .tip-box { background: rgba(16,185,129,.07); border: 1px solid rgba(16,185,129,.2); border-radius: 8px; padding: 14px; margin-bottom: 12px; font-size: 13px; }
+  .warn-box { background: rgba(245,158,11,.07); border: 1px solid rgba(245,158,11,.2); border-radius: 8px; padding: 14px; margin-bottom: 12px; font-size: 13px; }
+  .danger-box { background: rgba(239,68,68,.07); border: 1px solid rgba(239,68,68,.2); border-radius: 8px; padding: 14px; margin-bottom: 12px; font-size: 13px; }
+
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  @media(max-width:600px){ .grid2 { grid-template-columns: 1fr; } }
+
+  ul.checklist { list-style: none; padding: 0; }
+  ul.checklist li { padding: 6px 0; padding-left: 22px; position: relative; font-size: 13.5px; border-bottom: 1px solid rgba(255,255,255,.04); }
+  ul.checklist li::before { content: '✓'; position: absolute; left: 0; color: var(--green); font-weight: 800; }
+
+  ul.xlist li::before { content: '✗'; color: var(--red); }
+
+  /* RESEARCH TOOL */
+  .input-group { margin-bottom: 14px; }
+  label { display: block; font-size: 12px; font-weight: 600; color: var(--muted); margin-bottom: 6px; text-transform: uppercase; letter-spacing: .5px; }
+  input, textarea, select { width: 100%; background: var(--card2); border: 1px solid var(--border); border-radius: 8px; padding: 10px 14px; color: var(--text); font-size: 14px; outline: none; transition: border .2s; font-family: inherit; }
+  input:focus, textarea:focus { border-color: var(--accent); }
+  textarea { resize: vertical; min-height: 80px; }
+  .btn { padding: 10px 20px; border-radius: 8px; border: none; cursor: pointer; font-size: 14px; font-weight: 600; transition: all .2s; }
+  .btn-primary { background: var(--accent); color: #fff; }
+  .btn-primary:hover { background: #2563eb; }
+  .btn-secondary { background: var(--card2); color: var(--text); border: 1px solid var(--border); }
+  .btn-green { background: var(--green); color: #fff; }
+  .result-box { background: var(--card2); border: 1px solid var(--border); border-radius: 10px; padding: 18px; margin-top: 16px; font-size: 13.5px; line-height: 1.8; white-space: pre-wrap; min-height: 100px; display: none; }
+  .loading { color: var(--muted); font-style: italic; }
+
+  /* OBJECTION TRAINER */
+  .obj-card { background: var(--card2); border: 1px solid var(--border); border-radius: 10px; padding: 16px; margin-bottom: 12px; cursor: pointer; transition: border .2s; }
+  .obj-card:hover { border-color: var(--accent); }
+  .obj-question { font-size: 14px; font-weight: 600; color: var(--red); margin-bottom: 6px; }
+  .obj-answer { font-size: 13.5px; line-height: 1.7; color: var(--text); display: none; padding-top: 12px; border-top: 1px solid var(--border); margin-top: 10px; }
+  .obj-answer.visible { display: block; }
+  .obj-toggle { font-size: 12px; color: var(--accent); margin-top: 4px; }
+
+  /* ROLE PLAY */
+  .roleplay-chat { background: var(--card2); border: 1px solid var(--border); border-radius: 10px; padding: 16px; height: 380px; overflow-y: auto; margin-bottom: 12px; display: flex; flex-direction: column; gap: 10px; }
+  .chat-msg { max-width: 82%; padding: 10px 14px; border-radius: 10px; font-size: 13.5px; line-height: 1.6; }
+  .chat-you { align-self: flex-end; background: rgba(59,130,246,.15); border: 1px solid rgba(59,130,246,.25); color: #bfdbfe; border-bottom-right-radius: 3px; }
+  .chat-prospect { align-self: flex-start; background: rgba(239,68,68,.1); border: 1px solid rgba(239,68,68,.2); color: #fca5a5; border-bottom-left-radius: 3px; }
+  .chat-system { align-self: center; background: rgba(245,158,11,.08); border: 1px solid rgba(245,158,11,.2); color: #fbbf24; font-size: 12px; padding: 6px 12px; border-radius: 20px; text-align: center; }
+  .chat-input-row { display: flex; gap: 8px; }
+  .chat-input-row input { flex: 1; }
+  .scenario-select { margin-bottom: 12px; }
+  .feedback-box { background: rgba(16,185,129,.07); border: 1px solid rgba(16,185,129,.2); border-radius: 8px; padding: 12px; font-size: 13px; margin-top: 10px; display: none; }
+
+  /* PROGRESS BAR */
+  .progress-wrap { background: var(--border); border-radius: 4px; height: 6px; margin-bottom: 20px; }
+  .progress-bar { height: 100%; border-radius: 4px; background: linear-gradient(90deg, var(--accent), var(--accent2)); transition: width .4s; }
+
+  /* CHEATSHEET */
+  .cheat-section { margin-bottom: 20px; }
+  .phrase-pill { display: inline-block; background: rgba(59,130,246,.12); border: 1px solid rgba(59,130,246,.25); color: #93c5fd; border-radius: 6px; padding: 5px 12px; font-size: 13px; margin: 4px; cursor: pointer; transition: all .2s; }
+  .phrase-pill:hover { background: rgba(59,130,246,.25); }
+  .copied-toast { position: fixed; bottom: 24px; right: 24px; background: var(--green); color: #fff; padding: 10px 20px; border-radius: 8px; font-size: 13px; font-weight: 600; transform: translateY(60px); opacity: 0; transition: all .3s; z-index: 999; }
+  .copied-toast.show { transform: translateY(0); opacity: 1; }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-brand">⚡ Cold Call Mastery</div>
+  <button class="nav-btn active" onclick="showPage('mindset')">🧠 Mindset</button>
+  <button class="nav-btn" onclick="showPage('framework')">📞 Framework</button>
+  <button class="nav-btn" onclick="showPage('scripts')">📝 Scripts</button>
+  <button class="nav-btn" onclick="showPage('objections')">🛡️ Objections</button>
+  <button class="nav-btn" onclick="showPage('research')">🔍 AI Research</button>
+  <button class="nav-btn" onclick="showPage('roleplay')">🎭 Role Play</button>
+  <button class="nav-btn" onclick="showPage('cheatsheet')">⚡ Cheat Sheet</button>
+</nav>
+
+<!-- ===================== MINDSET PAGE ===================== -->
+<div class="page active" id="page-mindset">
+  <h1>🧠 The Cold Call Mindset</h1>
+  <p class="subtitle">Before you dial, you need to think like a top 1% closer.</p>
+
+  <div class="card">
+    <div class="badge badge-blue">FOUNDATION</div>
+    <h2>The #1 Truth About Cold Calling</h2>
+    <p>Cold calling is NOT about selling a service. It's about <strong>earning 20 minutes of someone's time</strong> by making them feel you understand their problem better than they do.</p>
+    <p>The moment you try to "sell" on a cold call — you lose. Your only job is to <strong>open curiosity</strong> and <strong>set a meeting.</strong></p>
+    <div class="tip-box">💡 <strong>Mindset Shift:</strong> You are a consultant calling to see if you can help — not a salesperson trying to close. This one shift changes your tonality, pace, and confidence completely.</div>
+  </div>
+
+  <div class="grid2">
+    <div class="card">
+      <div class="badge badge-green">ADOPT THESE</div>
+      <h3>Winning Beliefs</h3>
+      <ul class="checklist">
+        <li>Every "no" is data, not rejection</li>
+        <li>I know something they don't — that's why I'm calling</li>
+        <li>Rejection from a stranger costs me nothing</li>
+        <li>I'm interrupting to add value, not to beg</li>
+        <li>Confidence comes from preparation, not personality</li>
+        <li>Every objection is a hidden question</li>
+        <li>The prospect is busy, not hostile</li>
+        <li>My agency genuinely helps businesses grow</li>
+      </ul>
+    </div>
+    <div class="card">
+      <div class="badge badge-red">DESTROY THESE</div>
+      <h3>Losing Beliefs</h3>
+      <ul class="checklist xlist">
+        <li>I'm bothering them</li>
+        <li>They already have someone</li>
+        <li>They'll say no anyway</li>
+        <li>I need to explain everything on this call</li>
+        <li>If they say no, I failed</li>
+        <li>I sound scripted</li>
+        <li>I need their approval to feel good</li>
+        <li>I have to be aggressive to close</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="badge badge-yellow">PRE-CALL RITUAL</div>
+    <h2>The 5-Minute Pre-Call Warmup</h2>
+    <div class="step-row">
+      <div class="step-num">1</div>
+      <div class="step-content"><strong>Research first (2 min)</strong> — Know their name, company, one pain point. Use the AI Research tab to do this fast.</div>
+    </div>
+    <div class="step-row">
+      <div class="step-num">2</div>
+      <div class="step-content"><strong>Stand up & breathe (30 sec)</strong> — Seriously. Standing improves vocal projection and confidence by 30%.</div>
+    </div>
+    <div class="step-row">
+      <div class="step-num">3</div>
+      <div class="step-content"><strong>Say your opener out loud (1 min)</strong> — Rehearse it. Muscle memory kills nervousness.</div>
+    </div>
+    <div class="step-row">
+      <div class="step-num">4</div>
+      <div class="step-content"><strong>Set your intention</strong> — "My only goal is to earn a 20-minute meeting." Nothing else.</div>
+    </div>
+    <div class="step-row">
+      <div class="step-num">5</div>
+      <div class="step-content"><strong>Smile before you dial</strong> — People hear smiles on the phone. It shifts your entire energy.</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="badge badge-purple">CONFIDENCE CODE</div>
+    <h2>Vocal Delivery — The Secret Weapon</h2>
+    <div class="grid2">
+      <div class="card2">
+        <h3>Pace 🎯</h3>
+        <p style="font-size:13px;">Slow down by 20%. Nervousness speeds you up. Confident people take their time. If you're rushing — pause, breathe, continue.</p>
+      </div>
+      <div class="card2">
+        <h3>Tone 📢</h3>
+        <p style="font-size:13px;">Speak from your chest, not your throat. End statements going DOWN in pitch — not up (which sounds like a question/doubt).</p>
+      </div>
+      <div class="card2">
+        <h3>Silence 🤫</h3>
+        <p style="font-size:13px;">After asking a question — SHUT UP. The first person to speak after a close loses. Silence creates pressure on the prospect, not you.</p>
+      </div>
+      <div class="card2">
+        <h3>Energy ⚡</h3>
+        <p style="font-size:13px;">Match their energy then lead it up. If they're flat, be warm but slightly elevated. Pull them to your state — don't drop to theirs.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== FRAMEWORK PAGE ===================== -->
+<div class="page" id="page-framework">
+  <h1>📞 The Cold Call Framework</h1>
+  <p class="subtitle">A proven 7-step structure that holds attention and books meetings.</p>
+
+  <div class="progress-wrap"><div class="progress-bar" style="width:100%"></div></div>
+
+  <div class="card">
+    <div class="badge badge-blue">THE COLD CALL ARC</div>
+    <h2>7-Step Call Structure</h2>
+    <p style="font-size:13px;color:var(--muted);">Every successful cold call follows this arc. Skip a step and you lose control of the call.</p>
+  </div>
+
+  <!-- STEP 1 -->
+  <div class="card">
+    <div class="step-row">
+      <div class="step-num">1</div>
+      <div class="step-content">
+        <h2>The Pattern Interrupt Opener</h2>
+        <div class="badge badge-yellow">Goal: Stop them from going on autopilot</div>
+        <p>Every cold caller says "Hi, how are you?" — so that's exactly what NOT to say. You need to pattern interrupt — say something that makes them think "wait, who is this?"</p>
+        <div class="script-box"><span class="script-label">✅ DO THIS</span>
+<span class="you">"Hey [Name], this is [Your Name] from Digital Infusive — I'll be upfront with you, this is a cold call. Got about 30 seconds?"</span></div>
+        <div class="tip-box">💡 <strong>Why it works:</strong> Being upfront disarms them. Most people respect honesty and will say "sure, go ahead" out of curiosity. You've also set a low time commitment.</div>
+        <div class="danger-box">🚫 <strong>Never say:</strong> "How are you doing today?" / "Did I catch you at a good time?" / "I know you're busy but..." — All of these signal weakness and scream "salesperson."</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- STEP 2 -->
+  <div class="card">
+    <div class="step-row">
+      <div class="step-num">2</div>
+      <div class="step-content">
+        <h2>The Reason For The Call (Research Hook)</h2>
+        <div class="badge badge-green">Goal: Prove you know them — earn 2 more minutes</div>
+        <p>This is where your research PAYS OFF. Reference something specific about their business that shows you're not just dialing randomly.</p>
+        <div class="script-box"><span class="script-label">✅ TEMPLATE</span>
+<span class="you">"The reason I'm calling is I was looking at [Company Name]'s online presence and noticed [specific observation — e.g., 'you're not ranking on Google for any of your key services' / 'your website hasn't been updated in a while' / 'you're not running any Google Ads in your space']. Companies in your industry are losing 40-60% of potential customers who search online and can't find them."</span></div>
+        <div class="tip-box">💡 Use the AI Research tab before calling to get these specific observations ready.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- STEP 3 -->
+  <div class="card">
+    <div class="step-row">
+      <div class="step-num">3</div>
+      <div class="step-content">
+        <h2>The Insight Statement</h2>
+        <div class="badge badge-purple">Goal: Position yourself as an expert, not a vendor</div>
+        <p>Say ONE insight that makes them think "hm, I didn't know that" or "that's exactly my problem." This is the moment they shift from defensive to curious.</p>
+        <div class="script-box"><span class="script-label">✅ EXAMPLES BY SERVICE</span>
+<span class="note">// For SEO:</span>
+<span class="you">"Most [their industry] businesses we work with don't realize their competitors are actively investing in Google rankings — and once someone owns page 1, it takes 6-12 months minimum to catch up."</span>
+
+<span class="note">// For PPC/Google Ads:</span>
+<span class="you">"Google Ads for [their industry] in [their city] has a pretty high search volume. The businesses running ads are literally picking up customers that nobody else can see."</span>
+
+<span class="note">// For Website:</span>
+<span class="you">"A slow or outdated website can kill 70% of conversions before someone even reads what you offer. Google also penalizes slow sites in rankings."</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- STEP 4 -->
+  <div class="card">
+    <div class="step-row">
+      <div class="step-num">4</div>
+      <div class="step-content">
+        <h2>The Curiosity Question</h2>
+        <div class="badge badge-blue">Goal: Get THEM talking — qualify and build connection</div>
+        <p>Ask ONE open question that gets them to reveal their pain. Once they talk, they're no longer a prospect — they're a conversation.</p>
+        <div class="script-box"><span class="script-label">✅ POWER QUESTIONS</span>
+<span class="you">"How are you currently getting most of your new clients — is it word of mouth, referrals, or something online?"</span>
+
+<span class="you">"Are you happy with the number of leads coming in right now, or is that something you're actively trying to grow?"</span>
+
+<span class="you">"Have you tried any digital marketing before — like Google Ads or SEO — or is that new territory for you?"</span></div>
+        <div class="tip-box">💡 <strong>Golden Rule:</strong> Ask ONE question, then listen completely. No interrupting. Their answer tells you exactly how to position your pitch.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- STEP 5 -->
+  <div class="card">
+    <div class="step-row">
+      <div class="step-num">5</div>
+      <div class="step-content">
+        <h2>The Micro-Pitch (30 seconds)</h2>
+        <div class="badge badge-yellow">Goal: Make them want to know more — not explain everything</div>
+        <p>Based on their answer, deliver a tight 3-sentence pitch. Your goal is NOT to explain everything — it's to create enough intrigue that they say "tell me more" or "how does that work?"</p>
+        <div class="script-box"><span class="script-label">✅ MICRO-PITCH TEMPLATE</span>
+<span class="you">"What we do at Digital Infusive is help [their industry type] businesses get consistent leads from Google and social media — without them having to figure out all the technical stuff themselves. We're a certified agency [Google + Meta certified] and most of our clients start seeing qualified inquiries within the first 60-90 days. What I'd love to do is get on a quick 20-minute call to look at your specific situation and tell you exactly what we'd recommend — no pressure at all."</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- STEP 6 -->
+  <div class="card">
+    <div class="step-row">
+      <div class="step-num">6</div>
+      <div class="step-content">
+        <h2>Objection Handling</h2>
+        <div class="badge badge-red">Goal: Clear the path to YES without being pushy</div>
+        <p>Objections are not walls — they're questions in disguise. The Objections tab has scripts for every major objection. The structure is always: <strong>Acknowledge → Reframe → Redirect</strong>.</p>
+        <div class="script-box"><span class="script-label">✅ THE ARR FORMULA</span>
+<span class="action-tag">A — Acknowledge:</span> <span class="you">"I completely understand that..."</span>
+<span class="action-tag">R — Reframe:</span> <span class="you">"What most [industry] owners find is that..."</span>
+<span class="action-tag">R — Redirect:</span> <span class="you">"That's actually exactly why the 20-minute call makes sense — we can figure out if there's even a fit before anyone commits to anything."</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- STEP 7 -->
+  <div class="card">
+    <div class="step-row">
+      <div class="step-num">7</div>
+      <div class="step-content">
+        <h2>The Assumptive Close — Book The Meeting</h2>
+        <div class="badge badge-green">Goal: Book a specific meeting slot — not "maybe sometime"</div>
+        <p>Never ask "Would you be interested in a meeting?" — That's a YES/NO question and you'll get NO. Instead, assume the meeting is happening and just find the time.</p>
+        <div class="script-box"><span class="script-label">✅ THE MEETING CLOSE</span>
+<span class="you">"Let me get something on the calendar — I have Tuesday at 11am or Thursday at 3pm. Which works better for you?"</span>
+
+<span class="note">// If they're hesitant:</span>
+<span class="you">"I'll keep it to exactly 20 minutes. If nothing is relevant to your business I'll tell you honestly. Fair enough?"</span>
+
+<span class="note">// Once they pick a time:</span>
+<span class="you">"Perfect. I'll send you a calendar invite to [their email] — what's the best one? And just so you know what to expect, I'll also send a quick overview of our agency beforehand so you have context. Looking forward to it, [Name]."</span></div>
+        <div class="tip-box">💡 <strong>Confirm 3 things:</strong> Date, Time, Email. Send the invite within 5 minutes of hanging up.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== SCRIPTS PAGE ===================== -->
+<div class="page" id="page-scripts">
+  <h1>📝 Full Call Scripts</h1>
+  <p class="subtitle">Word-for-word scripts for different prospect types. Internalize, don't memorize.</p>
+
+  <div class="card">
+    <div class="badge badge-blue">SCRIPT 1</div>
+    <h2>Restaurant / Local Business Owner</h2>
+    <div class="script-box"><span class="you">YOU: "Hey [Name], this is [Your Name] from Digital Infusive — quick cold call, got 30 seconds?"</span>
+
+<span class="prospect">THEM: "Uh, sure, what is it?"</span>
+
+<span class="you">YOU: "Appreciate it. I was looking at [Restaurant Name] online and noticed you're not showing up on Google Maps when someone searches [type of cuisine] restaurants in [their area]. That's a big chunk of foot traffic going somewhere else. Quick question — how are you currently getting most of your new customers?"</span>
+
+<span class="prospect">THEM: "Mostly walk-ins and word of mouth."</span>
+
+<span class="you">YOU: "That's actually really common. The thing is, in [year], about 70% of people search Google before choosing where to eat. If you're not there, they literally can't find you. We help restaurants dominate local Google search so when someone searches nearby, you're the first thing they see. Most of our clients see a clear bump in reservations within 60 days. Would it make sense to jump on a 20-minute call to see exactly what the opportunity looks like for your location — no obligation at all?"</span>
+
+<span class="prospect">THEM: "Yeah, I'd be open to that."</span>
+
+<span class="you">YOU: "Great. I've got Wednesday at 2pm or Friday at 11am — which works?"</span></div>
+  </div>
+
+  <div class="card">
+    <div class="badge badge-green">SCRIPT 2</div>
+    <h2>Real Estate Agent / Broker</h2>
+    <div class="script-box"><span class="you">YOU: "Hey [Name], this is [Your Name] from Digital Infusive — I'll be upfront, quick cold call. Got 30 seconds?"</span>
+
+<span class="prospect">THEM: "Go ahead."</span>
+
+<span class="you">YOU: "I was looking at your listings online and noticed you don't have much of an organic presence on Google — no blog, no local SEO, no Google Ads showing up for property searches in [area]. I work with realtors to make sure they're the first name someone finds when searching for agents in their city. Curious — are you getting consistent leads from online right now, or is it more referral-based?"</span>
+
+<span class="prospect">THEM: "Mostly referrals honestly."</span>
+
+<span class="you">YOU: "Referrals are gold — but they're not scalable. The top realtors in your market are running Google Ads and SEO so they capture people the moment they decide to buy or sell. We're a Google-certified agency and we set this up end-to-end. I'm not asking you to commit to anything — just a 20-minute call to show you exactly what your competitors are doing and what it would take to get ahead of them. Does Tuesday or Thursday work?"</span></div>
+  </div>
+
+  <div class="card">
+    <div class="badge badge-purple">SCRIPT 3</div>
+    <h2>E-Commerce / Product Business</h2>
+    <div class="script-box"><span class="you">YOU: "Hey [Name], [Your Name] from Digital Infusive — cold call, got half a minute?"</span>
+
+<span class="prospect">THEM: "Sure."</span>
+
+<span class="you">YOU: "I checked out [their store/brand] and you've got a solid product. But I noticed you're not running Google Shopping ads or ranking organically for any of your main product keywords — which means anyone searching to buy what you sell isn't finding you. How's your online sales volume looking right now — are you happy with it or trying to scale?"</span>
+
+<span class="prospect">THEM: "We want to scale but haven't cracked the ads thing."</span>
+
+<span class="you">YOU: "That's exactly what we do. We've helped e-commerce brands go from spending ₹50k a month on ads to generating 5-8x returns. We manage the entire thing — Google Shopping, search ads, product SEO. What would be useful is a 20-minute call where I can audit your current setup and tell you specifically where the leakage is and what's worth fixing first. How's your schedule this week?"</span></div>
+  </div>
+
+  <div class="card">
+    <div class="badge badge-yellow">SCRIPT 4</div>
+    <h2>B2B Service Company (IT, Finance, Legal, Consulting)</h2>
+    <div class="script-box"><span class="you">YOU: "Hey [Name], this is [Your Name] — Digital Infusive. Quick cold call — 30 seconds?"</span>
+
+<span class="prospect">THEM: "What's this about?"</span>
+
+<span class="you">YOU: "I was looking at [Company Name]'s website — [specific observation, e.g., 'it's not showing up for any B2B service keywords in your city' or 'the site looks like it could use a refresh'] — and I work with [their industry] firms to generate consistent qualified leads through Google search. A lot of B2B companies in your space are leaving deals on the table because their competitors are ranking and they're not. Can I ask — how do most of your new clients find you currently?"</span>
+
+<span class="prospect">THEM: "LinkedIn and referrals mostly."</span>
+
+<span class="you">YOU: "Smart channels. The thing that changes the game is when your name also shows up on Google when a decision-maker is actively searching for exactly what you do. That intent is much higher than social browsing. I'd love 20 minutes to show you the specific keyword gaps and how we'd close them. Are you free Wednesday or Friday this week?"</span></div>
+  </div>
+</div>
+
+<!-- ===================== OBJECTIONS PAGE ===================== -->
+<div class="page" id="page-objections">
+  <h1>🛡️ Objection Handling Vault</h1>
+  <p class="subtitle">Click any objection to reveal the exact response. Master these 12 and you're unblockable.</p>
+
+  <div class="tip-box">💡 <strong>The Golden Rule:</strong> Never fight an objection. Agree with the emotion behind it, then redirect to your goal. The ARR method: <strong>Acknowledge → Reframe → Redirect.</strong></div>
+
+  <div id="objections-container"></div>
+</div>
+
+<!-- ===================== AI RESEARCH PAGE ===================== -->
+<div class="page" id="page-research">
+  <h1>🔍 AI Prospect Research</h1>
+  <p class="subtitle">Enter prospect details before calling. Get a tailored research brief + call angles in seconds.</p>
+
+  <div class="card">
+    <div class="badge badge-blue">PRE-CALL INTEL GENERATOR</div>
+    <h2>Research Your Prospect</h2>
+    <div class="input-group">
+      <label>Company Name *</label>
+      <input type="text" id="comp-name" placeholder="e.g. Sharma Real Estate, Biryani House, TechSpark Solutions" />
+    </div>
+    <div class="input-group">
+      <label>Industry / Niche *</label>
+      <input type="text" id="comp-industry" placeholder="e.g. Restaurant, Real Estate, E-Commerce, IT Services, Law Firm" />
+    </div>
+    <div class="input-group">
+      <label>Company Website (if known)</label>
+      <input type="text" id="comp-website" placeholder="e.g. https://biryanihouse.com" />
+    </div>
+    <div class="input-group">
+      <label>Location / City</label>
+      <input type="text" id="comp-location" placeholder="e.g. Delhi, Mumbai, New York, London" />
+    </div>
+    <div class="input-group">
+      <label>Contact Name (if known)</label>
+      <input type="text" id="contact-name" placeholder="e.g. Raj Sharma" />
+    </div>
+    <div class="input-group">
+      <label>Any notes you have about them</label>
+      <textarea id="comp-notes" placeholder="e.g. Found on LinkedIn, seems to be owner, saw they ran an event recently, mentioned struggling with leads..."></textarea>
+    </div>
+    <button class="btn btn-primary" onclick="runResearch()">🔍 Generate Research Brief</button>
+  </div>
+
+  <div class="result-box" id="research-result"></div>
+</div>
+
+<!-- ===================== ROLE PLAY PAGE ===================== -->
+<div class="page" id="page-roleplay">
+  <h1>🎭 Live Role Play Trainer</h1>
+  <p class="subtitle">Practice cold calls with an AI prospect. Get real-time feedback on your responses.</p>
+
+  <div class="card">
+    <div class="badge badge-yellow">CHOOSE YOUR SCENARIO</div>
+    <div class="input-group scenario-select">
+      <label>Prospect Type</label>
+      <select id="scenario-select">
+        <option value="restaurant">🍽️ Restaurant Owner — defensive, not interested in marketing</option>
+        <option value="realtor">🏠 Real Estate Agent — open but skeptical</option>
+        <option value="ecommerce">🛒 E-Commerce Owner — curious but price-sensitive</option>
+        <option value="b2b">💼 B2B Company CEO — busy, direct, wants ROI proof</option>
+        <option value="gatekeeper">🚪 Gatekeeper / Receptionist — blocking you from the decision maker</option>
+      </select>
+    </div>
+    <button class="btn btn-primary" onclick="startRoleplay()">▶ Start Role Play</button>
+    <button class="btn btn-secondary" style="margin-left:8px;" onclick="resetRoleplay()">↺ Reset</button>
+  </div>
+
+  <div class="roleplay-chat" id="roleplay-chat"></div>
+  <div class="chat-input-row">
+    <input type="text" id="rp-input" placeholder="Type what you'd say on the call..." onkeydown="if(event.key==='Enter')sendRoleplayMsg()" disabled />
+    <button class="btn btn-green" onclick="sendRoleplayMsg()" id="rp-send" disabled>Send</button>
+  </div>
+  <div class="feedback-box" id="rp-feedback"></div>
+</div>
+
+<!-- ===================== CHEAT SHEET PAGE ===================== -->
+<div class="page" id="page-cheatsheet">
+  <h1>⚡ Quick Reference Cheat Sheet</h1>
+  <p class="subtitle">Your at-a-glance guide. Click any phrase to copy it instantly.</p>
+
+  <div class="card cheat-section">
+    <div class="badge badge-blue">OPENERS</div>
+    <h2>Pattern Interrupt Openers</h2>
+    <div id="openers-container"></div>
+  </div>
+
+  <div class="card cheat-section">
+    <div class="badge badge-green">TRANSITION PHRASES</div>
+    <h2>Bridge Into Your Pitch</h2>
+    <div id="transitions-container"></div>
+  </div>
+
+  <div class="card cheat-section">
+    <div class="badge badge-yellow">CURIOSITY QUESTIONS</div>
+    <h2>Discovery Questions That Unlock Pain</h2>
+    <div id="questions-container"></div>
+  </div>
+
+  <div class="card cheat-section">
+    <div class="badge badge-purple">MEETING CLOSES</div>
+    <h2>Assumptive Meeting Closes</h2>
+    <div id="closes-container"></div>
+  </div>
+
+  <div class="card cheat-section">
+    <div class="badge badge-red">POWER WORDS</div>
+    <h2>Confidence-Building Language Swaps</h2>
+    <div class="grid2">
+      <div class="card2">
+        <h3 style="color:var(--red);">❌ Weak Language</h3>
+        <ul class="checklist xlist" style="font-size:13px;">
+          <li>"I was just wondering..."</li>
+          <li>"Sorry to bother you..."</li>
+          <li>"I don't know if this is relevant but..."</li>
+          <li>"Would you maybe be interested?"</li>
+          <li>"If you have time..."</li>
+          <li>"Hopefully this makes sense..."</li>
+        </ul>
+      </div>
+      <div class="card2">
+        <h3 style="color:var(--green);">✅ Power Language</h3>
+        <ul class="checklist" style="font-size:13px;">
+          <li>"The reason I'm calling is..."</li>
+          <li>"I'll be direct with you..."</li>
+          <li>"What I've found with businesses like yours..."</li>
+          <li>"What works best — Tuesday or Thursday?"</li>
+          <li>"Let's get 20 minutes on the calendar."</li>
+          <li>"Here's what I'd recommend..."</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="badge badge-blue">THE CALL SCORECARD</div>
+    <h2>Rate Yourself After Each Call</h2>
+    <div class="grid2">
+      <div class="card2">
+        <ul class="checklist" style="font-size:13px;">
+          <li>Did I use a pattern interrupt opener?</li>
+          <li>Did I reference something specific about them?</li>
+          <li>Did I ask a discovery question?</li>
+          <li>Did I let them talk more than me?</li>
+        </ul>
+      </div>
+      <div class="card2">
+        <ul class="checklist" style="font-size:13px;">
+          <li>Did I handle objections with ARR?</li>
+          <li>Did I use an assumptive close?</li>
+          <li>Did I get a specific time or a clear no?</li>
+          <li>Did I send a follow-up within 5 min?</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="copied-toast" id="toast">✅ Copied!</div>
+
+<script>
+// ===================== NAV =====================
+function showPage(id) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('page-' + id).classList.add('active');
+  event.target.classList.add('active');
+}
+
+// ===================== OBJECTIONS =====================
+const objections = [
+  {
+    q: '"We\'re not interested."',
+    a: `A — "Totally fair — I appreciate your honesty."
+R — "Most of the business owners I talk to say that at first, usually because they've been pitched generic marketing packages that didn't deliver. This is different."
+R — "All I'm asking for is 20 minutes to show you what I found specific to your business — if it's not relevant, I'll tell you so myself. Does Tuesday or Thursday work?"`
+  },
+  {
+    q: '"We already have someone handling our marketing."',
+    a: `A — "That's great — most growing businesses do at some point."
+R — "Can I ask — is it an in-house person or an external agency? The reason I ask is because we've actually helped a lot of companies who had someone already but weren't seeing the ROI they expected from Google search or ads specifically."
+R — "It might be worth just a 20-minute comparison — worst case you confirm you're in the right hands. Would that be fair?"`
+  },
+  {
+    q: '"I don\'t have the budget for this right now."',
+    a: `A — "I completely understand — budget is always a real consideration."
+R — "Here's what I've found though: most businesses that say that are actually spending money in the wrong places, or not measuring what's coming back from their current marketing. What we often do is redirect budget more efficiently, not add to it."
+R — "The 20-minute call would actually help you figure out where your money is currently going vs. where it should be. No cost to that conversation. Tuesday or Thursday?"`
+  },
+  {
+    q: '"Send me an email with the information."',
+    a: `A — "Sure, I can do that."
+R — "Though I'll be honest with you — the thing I'd send is pretty generic without knowing your specific situation. What I'd rather do is spend 20 minutes understanding your business first so what I put together is actually useful to you, not just another marketing brochure."
+R — "Would it be okay if I send a quick email now to confirm a short call first? Then whatever I send after is actually tailored to you."`
+  },
+  {
+    q: '"Now is not a good time, call me back later."',
+    a: `A — "Of course, I'll get out of your way."
+R — "Before I let you go — just so I make sure I call at the right time and with the right information — what does your schedule usually look like? Mornings or afternoons better?"
+R — "I'll block [specific day] at [time] and send you a calendar reminder so it doesn't slip. Does that work?"`
+  },
+  {
+    q: '"How did you get my number?"',
+    a: `A — "That's a fair question."
+R — "I found your business online [or: through LinkedIn / Google / a directory] while researching [their industry] businesses in [location]. I noticed [specific observation] and thought it was worth a call."
+R — "I'll be upfront — I'm doing outreach, but I only reach out to businesses where I actually see a specific opportunity. Happy to explain what I found if you have 2 minutes?"`
+  },
+  {
+    q: '"We tried digital marketing before and it didn\'t work."',
+    a: `A — "I hear that a lot and honestly, it's usually a legitimate frustration — a lot of agencies overpromise."
+R — "Can I ask — what was tried? SEO, ads, social? The reason I ask is because failure usually comes down to one of three things: wrong channel, poor execution, or no clear tracking. It's fixable — but only if you diagnose what actually went wrong."
+R — "That's actually the conversation I'd love to have in 20 minutes — to look at what was done and tell you honestly if it's fixable, and if so, what we'd do differently. Would that be worth your time?"`
+  },
+  {
+    q: '"Your pricing is too expensive."',
+    a: `A — "I get it — cost is always a factor."
+R — "Let me reframe this: if we run Google Ads for you and every ₹1 you spend brings back ₹4-5 in revenue, is it still expensive? The question isn't what it costs — it's what it returns. Our clients typically see their investment back within 60-90 days."
+R — "What I'd want to do in our call is show you the math specific to your business and your market — so you can decide if the numbers work for you. Fair?"`
+  },
+  {
+    q: '"I\'m too busy right now."',
+    a: `A — "I won't keep you then — you're running a business and that's priority."
+R — "I'll be quick: the opportunity I spotted for [Company Name] isn't going anywhere, but your competitors aren't waiting either. I'd hate for you to look back in 6 months and realize someone else took the market share while you were heads-down."
+R — "20 minutes. I'll do all the prep work — you just show up. What's your least busy day this week?"`
+  },
+  {
+    q: '"I need to discuss with my partner / boss."',
+    a: `A — "Makes complete sense — big decisions should include the right people."
+R — "Would it be possible to get both of you on the 20-minute call? That way I can present it to both of you at once and answer questions directly. Saves going back and forth."
+R — "If not, happy to send you a one-pager you can share with them beforehand so they have context. Which would be easier?"`
+  },
+  {
+    q: '"We do everything in-house."',
+    a: `A — "That's great — a lot of companies prefer that control."
+R — "Curious — does your in-house team specifically handle Google Ads management and SEO, or is that on the roadmap? The reason I ask is because those two specifically have a steep learning curve and constant algorithm changes. Most in-house teams are great at content and social but find paid search a bit more technical."
+R — "I'm not suggesting replacing anything — more like filling a specific gap where it makes sense. Would a 20-minute call to look at the actual gap be useful?"`
+  },
+  {
+    q: '"Just send me a proposal."',
+    a: `A — "I'd love to do that."
+R — "Honestly, if I send a proposal without understanding your goals first, it's going to be a pretty useless document — just numbers without context. The best proposals I've put together always come after a short discovery call."
+R — "How about this: 20 minutes this week, I ask you 5-6 questions, and then I send you a proposal that's actually built around your situation. Would that be more useful than a generic one?"`
+  }
+];
+
+function buildObjections() {
+  const container = document.getElementById('objections-container');
+  objections.forEach((obj, i) => {
+    const div = document.createElement('div');
+    div.className = 'obj-card';
+    div.innerHTML = `
+      <div class="obj-question">${obj.q}</div>
+      <div class="obj-toggle" id="toggle-${i}">▼ Show Response</div>
+      <div class="obj-answer" id="answer-${i}" style="white-space:pre-wrap;">${obj.a}</div>
+    `;
+    div.onclick = () => {
+      const ans = document.getElementById('answer-' + i);
+      const tog = document.getElementById('toggle-' + i);
+      ans.classList.toggle('visible');
+      tog.textContent = ans.classList.contains('visible') ? '▲ Hide Response' : '▼ Show Response';
+    };
+    container.appendChild(div);
+  });
+}
+
+// ===================== CHEAT SHEET =====================
+const cheatData = {
+  openers: [
+    "Hey [Name], this is [Your Name] from Digital Infusive — quick cold call, got 30 seconds?",
+    "Hey [Name], I'll be upfront — this is a cold call. Took a look at your business online and wanted to share what I found.",
+    "[Name], this is [Your Name] — I know you weren't expecting my call. Got exactly 30 seconds for something relevant to your business?",
+    "Hey [Name], Digital Infusive here — I was researching [their industry] businesses in [city] and your name came up. Quick question for you.",
+  ],
+  transitions: [
+    "The reason I'm reaching out specifically is...",
+    "Here's what caught my attention about your business...",
+    "What I noticed when I looked at [Company Name] was...",
+    "Most [industry] businesses I talk to are dealing with the same thing...",
+    "What we've seen work really well for businesses like yours is...",
+    "Here's what your competitors are doing that you might not be aware of...",
+  ],
+  questions: [
+    "How are most of your new clients finding you right now — word of mouth, referrals, or online?",
+    "Are you happy with the number of leads coming in monthly, or is growth a priority right now?",
+    "Have you done any SEO or Google Ads before — what was your experience?",
+    "If I could show you a way to get 20-30% more qualified inquiries in the next 90 days, would that be something worth 20 minutes?",
+    "What's the biggest challenge you're facing with getting new customers right now?",
+    "What does success look like for your marketing in the next 6 months?",
+  ],
+  closes: [
+    "I've got Tuesday at 11am or Thursday at 3pm — which works better for you?",
+    "Let's get 20 minutes on the calendar. I'll come prepared with specifics on your business. What's your week looking like?",
+    "What I'll do is send you a calendar invite — what's the best email to use?",
+    "Fair enough if you want to think about it — can we at least lock in 20 minutes next week so you have the information you need to decide?",
+    "I'll keep it to exactly 20 minutes. If there's nothing relevant by the end, I'll tell you honestly. Does that sound fair?",
+  ]
+};
+
+function buildCheatSheet() {
+  const copyAndToast = (text) => {
+    navigator.clipboard.writeText(text).then(() => {
+      const t = document.getElementById('toast');
+      t.classList.add('show');
+      setTimeout(() => t.classList.remove('show'), 2000);
+    });
+  };
+  const build = (containerId, items) => {
+    const c = document.getElementById(containerId);
+    items.forEach(item => {
+      const pill = document.createElement('span');
+      pill.className = 'phrase-pill';
+      pill.textContent = item;
+      pill.onclick = () => copyAndToast(item);
+      c.appendChild(pill);
+    });
+  };
+  build('openers-container', cheatData.openers);
+  build('transitions-container', cheatData.transitions);
+  build('questions-container', cheatData.questions);
+  build('closes-container', cheatData.closes);
+}
+
+// ===================== AI RESEARCH =====================
+async function runResearch() {
+  const company = document.getElementById('comp-name').value.trim();
+  const industry = document.getElementById('comp-industry').value.trim();
+  const website = document.getElementById('comp-website').value.trim();
+  const location = document.getElementById('comp-location').value.trim();
+  const contact = document.getElementById('contact-name').value.trim();
+  const notes = document.getElementById('comp-notes').value.trim();
+
+  if (!company || !industry) {
+    alert('Please fill in at least the Company Name and Industry.');
+    return;
+  }
+
+  const result = document.getElementById('research-result');
+  result.style.display = 'block';
+  result.innerHTML = '<span class="loading">⏳ Researching your prospect and generating your call brief...</span>';
+
+  const prompt = `You are a cold call research analyst for Digital Infusive, a certified digital marketing agency (Google, Meta, HubSpot, SEMrush certified) based in USA and India.
+
+A sales rep is about to cold call this prospect. Generate a comprehensive PRE-CALL INTEL BRIEF.
+
+PROSPECT INFO:
+- Company: ${company}
+- Industry: ${industry}
+- Website: ${website || 'Not provided'}
+- Location: ${location || 'Not specified'}
+- Contact Name: ${contact || 'Not known'}
+- Additional Notes: ${notes || 'None'}
+
+Generate the following brief in a clean, structured format:
+
+1. 🏢 COMPANY SNAPSHOT
+   - What this type of business typically does
+   - Common goals and priorities for this industry
+   - Typical revenue model
+
+2. 🔴 LIKELY PAIN POINTS (3-4 specific pain points common to this industry)
+
+3. 🎯 TOP DIGITAL MARKETING GAPS TO PROBE
+   - Which services from Digital Infusive are most relevant (SEO, PPC, Website, SMM, etc.)
+   - Why each one matters for this industry
+
+4. 📞 CALL ANGLES (2-3 specific hooks to open the conversation)
+   - One specific insight or stat about their industry + digital marketing
+   - One competitor angle ("businesses like yours are doing X")
+
+5. ❓ BEST DISCOVERY QUESTIONS FOR THIS PROSPECT (3 specific questions)
+
+6. 🛡️ LIKELY OBJECTIONS & QUICK COUNTERS (2-3 most common for this type)
+
+7. ⚡ OPENING LINE SUGGESTION
+   - A tailored 2-3 sentence opener for this specific prospect
+
+Keep the tone confident and expert. Be specific to their industry and location where possible. No fluff.`;
+
+  try {
+    const response = await fetch("https://api.anthropic.com/v1/messages", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        model: "claude-sonnet-4-20250514",
+        max_tokens: 1000,
+        messages: [{ role: "user", content: prompt }]
+      })
+    });
+    const data = await response.json();
+    const text = data.content?.map(b => b.text || '').join('') || 'No response received.';
+    result.innerHTML = '<pre style="white-space:pre-wrap;font-size:13.5px;line-height:1.8;font-family:inherit;">' + text + '</pre>';
+  } catch (err) {
+    result.innerHTML = '<span style="color:var(--red);">Error: ' + err.message + '</span>';
+  }
+}
+
+// ===================== ROLE PLAY =====================
+const scenarios = {
+  restaurant: { name: "Ravi (Restaurant Owner)", persona: "You are Ravi, a busy restaurant owner in Delhi. You run a mid-sized North Indian restaurant. You are skeptical of marketing calls, have been burned before by an agency that did nothing, and are short on time. You have some interest in getting more online orders but won't admit it easily. You'll push back on most things but can be warmed up if the caller is specific and knowledgeable. Common objections: 'We tried this before', 'Not interested', 'Too expensive', 'Send me an email'." },
+  realtor: { name: "Priya (Real Estate Agent)", persona: "You are Priya, a real estate agent with 5 years experience in Mumbai. You get most of your business through referrals and WhatsApp. You're open to growing but skeptical about digital marketing ROI. You'll ask pointed questions like 'How many leads exactly?' and 'Can you guarantee results?'. You're polite but want proof, not promises." },
+  ecommerce: { name: "Arjun (E-Commerce Owner)", persona: "You run an e-commerce brand selling fitness supplements. You've tried Facebook Ads and burned money. You're curious but guarded. You care about ROI and will ask 'What's your average ROAS for clients?' You're price sensitive and will mention budget concerns." },
+  b2b: { name: "Mr. Kapoor (CEO, IT Firm)", persona: "You're the CEO of a B2B IT solutions company. You're direct, busy, and don't have time for small talk. You've heard every sales pitch. You want ROI proof, case studies, and specifics. You'll say 'What makes you different?' and 'I don't see how this applies to B2B.' You respect confidence and expertise." },
+  gatekeeper: { name: "Sunita (Receptionist)", persona: "You're a receptionist/assistant at a company. Your job is to screen calls. You'll ask 'What is this regarding?' and 'Does he know you?' and 'Can you send an email instead?'. You're not hostile, just doing your job. If the caller is professional and gives a compelling reason, you can be persuaded to put them through or take a message." }
+};
+
+let rpHistory = [];
+let currentScenario = null;
+let rpMsgCount = 0;
+
+function startRoleplay() {
+  const sel = document.getElementById('scenario-select').value;
+  currentScenario = scenarios[sel];
+  rpHistory = [];
+  rpMsgCount = 0;
+  const chat = document.getElementById('roleplay-chat');
+  chat.innerHTML = '';
+  document.getElementById('rp-input').disabled = false;
+  document.getElementById('rp-send').disabled = false;
+  document.getElementById('rp-feedback').style.display = 'none';
+
+  appendMsg('system', `📞 Call started. You're speaking with ${currentScenario.name}. They just picked up.`);
+  appendMsg('prospect', `"${getInitialGreeting(sel)}"`);
+}
+
+function getInitialGreeting(sel) {
+  const greets = {
+    restaurant: "Hello? Ravi speaking.",
+    realtor: "Hello, Priya here.",
+    ecommerce: "Yeah, hi?",
+    b2b: "Kapoor.",
+    gatekeeper: "Good morning, thank you for calling. How may I help you?"
+  };
+  return greets[sel] || "Hello?";
+}
+
+function resetRoleplay() {
+  document.getElementById('roleplay-chat').innerHTML = '';
+  document.getElementById('rp-input').disabled = true;
+  document.getElementById('rp-send').disabled = true;
+  document.getElementById('rp-input').value = '';
+  document.getElementById('rp-feedback').style.display = 'none';
+  rpHistory = [];
+  currentScenario = null;
+}
+
+function appendMsg(type, text) {
+  const chat = document.getElementById('roleplay-chat');
+  const div = document.createElement('div');
+  div.className = 'chat-msg chat-' + type;
+  div.textContent = text;
+  chat.appendChild(div);
+  chat.scrollTop = chat.scrollHeight;
+}
+
+async function sendRoleplayMsg() {
+  const input = document.getElementById('rp-input');
+  const msg = input.value.trim();
+  if (!msg || !currentScenario) return;
+  input.value = '';
+
+  appendMsg('you', '🎙 You: "' + msg + '"');
+  rpHistory.push({ role: 'user', content: msg });
+  rpMsgCount++;
+
+  document.getElementById('rp-send').disabled = true;
+  input.disabled = true;
+
+  const systemPrompt = `${currentScenario.persona}
+
+You are roleplaying as ${currentScenario.name} receiving a cold call from someone at Digital Infusive, a digital marketing agency.
+
+Rules:
+- Stay fully in character
+- Respond naturally as this person would
+- Keep responses short (1-3 sentences, like a real phone call)
+- Create realistic friction but allow progress if the caller is skilled
+- After every 4-5 exchanges, if the caller has done well, show more openness
+- Never break character
+- Speak casually as if on a phone call
+
+After your in-character response, on a NEW LINE starting with [COACH]:
+Give 1 line of coaching feedback on what the caller said (what worked, what could be better). Keep it brief.`;
+
+  try {
+    const messages = rpHistory.map((m, i) => ({
+      role: i % 2 === 0 ? 'user' : 'assistant',
+      content: m.content
+    }));
+
+    const response = await fetch("https://api.anthropic.com/v1/messages", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        model: "claude-sonnet-4-20250514",
+        max_tokens: 1000,
+        system: systemPrompt,
+        messages: messages
+      })
+    });
+
+    const data = await response.json();
+    const fullResp = data.content?.map(b => b.text || '').join('') || '';
+
+    const parts = fullResp.split('[COACH]');
+    const prospectSays = parts[0].trim();
+    const coaching = parts[1]?.trim();
+
+    appendMsg('prospect', `${currentScenario.name}: "${prospectSays}"`);
+    rpHistory.push({ role: 'assistant', content: prospectSays });
+
+    if (coaching) {
+      const fb = document.getElementById('rp-feedback');
+      fb.style.display = 'block';
+      fb.innerHTML = `<strong>🎯 Coach:</strong> ${coaching}`;
+    }
+  } catch (err) {
+    appendMsg('system', 'Error: ' + err.message);
+  }
+
+  document.getElementById('rp-send').disabled = false;
+  input.disabled = false;
+  input.focus();
+}
+
+// ===================== INIT =====================
+buildObjections();
+buildCheatSheet();
+</script>
+</body>
+</html>
